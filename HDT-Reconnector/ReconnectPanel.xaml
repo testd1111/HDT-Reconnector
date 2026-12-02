@@ -1,0 +1,45 @@
+﻿<UserControl x:Class="HDT_Reconnector.ReconnectPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:HDT_Reconnector"
+             xmlns:lex="http://wpflocalizeextension.codeplex.com"
+             lex:LocalizeDictionary.DesignCulture="en"
+             lex:ResxLocalizationProvider.DefaultAssembly="HDT-Reconnector"
+             lex:ResxLocalizationProvider.DefaultDictionary="Strings"
+             mc:Ignorable="d" 
+             >
+    <Grid>
+        <Button x:Name="ReconnectButton"
+                BorderBrush="#141617"
+                BorderThickness="2"
+                Background="#23272a"
+                Cursor="Hand"
+                Focusable="False"
+                Padding="0"
+                HorizontalContentAlignment="Center"
+                VerticalContentAlignment="Center"
+                ClickMode="Release"
+                Click="ReconnectButton_Click"
+                MouseEnter="ReconnectButton_MouseEnter"
+                MouseLeave="ReconnectButton_MouseLeave">
+            <Button.Template>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Border BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            Background="{TemplateBinding Background}">
+                        <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                    </Border>
+                </ControlTemplate>
+            </Button.Template>
+            <local:OutlinedTextBlock x:Name="ReconnectText" 
+                                     Text="{lex:Loc Text_Reconnect}" 
+                                     TextAlignment="Center"
+                                     FontFamily="Segoe UI"
+                                     HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </Button>
+
+    </Grid>
+</UserControl>

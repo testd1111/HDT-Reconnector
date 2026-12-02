@@ -13,6 +13,12 @@ HDT-Reconnector is a Windows x64 plugin for Hearthstone Deck Tracker (HDT). It l
 3. Close HDT and extract `HDT-Reconnector.dll` into `%APPDATA%\HearthstoneDeckTracker\Plugins`.
 4. Run `HDT-Plugin-Loader.exe` and enable **REC** under **PLUGINS → Manage Plugins…**.
 
+## Building from source
+
+Use MSBuild with the .NET Framework 4.7.2 targeting pack. Restore the NuGet packages with `msbuild HDT-Reconnector.sln /t:Restore /p:RestorePackagesConfig=true`, then build with `msbuild HDT-Reconnector.sln /p:Configuration=Release /p:Platform=x64 /p:HdtReferenceDir="<HDT reference directory>"`. Use the HDT executable, `BobsBuddy.dll` and `HearthDb.dll` from the same pre-1.61 HDT distribution with the legacy plugin API. These are build-time references. To run the plugin on current HDT, use the loader as described above.
+
+The public source uses the system Segoe UI font for the overlay.
+
 ## License
 
 This release contains a modified build of the [original HDT-Reconnector](https://github.com/haoruan/HDT-Reconnector). Distributed under the [Apache License 2.0](LICENSE).

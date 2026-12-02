@@ -13,6 +13,10 @@ HDT-Reconnector — плагин для Hearthstone Deck Tracker (HDT) на Wind
 3. Закройте HDT и распакуйте `HDT-Reconnector.dll` в `%APPDATA%\HearthstoneDeckTracker\Plugins`.
 4. Запустите `HDT-Plugin-Loader.exe` и включите **REC** в меню **PLUGINS → Manage Plugins…**.
 
+## Сборка из исходников
+
+Инструкции по сборке приведены в [английском README](README.md#building-from-source). В публичных исходниках оверлей использует системный шрифт Segoe UI.
+
 ## Лицензия
 
 Релиз содержит модифицированную сборку [оригинального HDT-Reconnector](https://github.com/haoruan/HDT-Reconnector). Сборка распространяется по [лицензии Apache 2.0](LICENSE).
