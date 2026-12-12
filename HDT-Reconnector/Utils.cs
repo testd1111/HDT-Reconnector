@@ -32,7 +32,7 @@ namespace HDT_Reconnector
         public static string GetLoc(string key, bool upper = false)
 		{
 			var culture = LocalizeDictionary.Instance.Culture;
-			var cacheKey = culture + key;
+			var cacheKey = (culture?.Name ?? string.Empty) + "|" + key;
 			if(!Cache.TryGetValue(cacheKey, out var str))
 			{
 				str = LocalizeDictionary.Instance.GetLocalizedObject("HDT-Reconnector", "Strings", key, culture)?.ToString();

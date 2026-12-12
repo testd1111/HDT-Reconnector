@@ -30,9 +30,13 @@ namespace HDT_Reconnector
 
         public HotkeyManager()
         {
+            int processId;
+            using (var currentProcess = Process.GetCurrentProcess())
+                processId = currentProcess.Id;
+
             hotkeyAtom = GlobalAddAtom(
                 "HDT-Reconnector-" +
-                Process.GetCurrentProcess().Id +
+                processId +
                 "-" +
                 Guid.NewGuid().ToString("N"));
 
@@ -85,7 +89,7 @@ namespace HDT_Reconnector
 
         private void ComponentDispatcher_ThreadFilterMessage(ref MSG msg, ref bool handled)
         {
-            if (msg.message == WmHotkey && msg.wParam.ToInt32() == HotkeyId)
+            if (msg.message == WmHotkey && msg.wParam == new IntPtr(HotkeyId))
             {
                 handled = true;
                 Pressed?.Invoke();

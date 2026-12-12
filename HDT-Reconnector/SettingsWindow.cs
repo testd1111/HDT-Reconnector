@@ -1,6 +1,7 @@
 using System;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Documents;
 using System.Windows.Input;
 
 namespace HDT_Reconnector
@@ -17,30 +18,50 @@ namespace HDT_Reconnector
         private Key hotkey;
         private HotkeyModifiers hotkeyModifiers;
 
-        public SettingsWindow(Version version, Action applySettings)
+        public SettingsWindow(Version version, Action applySettings, Window owner = null)
         {
             this.applySettings = applySettings;
 
             LoadDraft();
 
+            var canOwn = owner != null && owner.IsVisible;
+            if (canOwn)
+                Owner = owner;
+
             Title = "REC Settings";
-            Width = 400;
+            Width = 420;
             SizeToContent = SizeToContent.Height;
             ResizeMode = ResizeMode.NoResize;
-            WindowStartupLocation = WindowStartupLocation.CenterOwner;
+            WindowStartupLocation = canOwn ? WindowStartupLocation.CenterOwner : WindowStartupLocation.CenterScreen;
 
             var root = new StackPanel
             {
                 Margin = new Thickness(16)
             };
 
-            root.Children.Add(new TextBlock
+            var header = new DockPanel
             {
-                Text = "Version " + version,
-                FontSize = 11,
-                Opacity = 0.72,
                 Margin = new Thickness(0, 0, 0, 12)
+            };
+
+            var supportButton = DonateWindow.CreateSupportButton((sender, args) =>
+            {
+                var dialog = new DonateWindow(this);
+                dialog.ShowDialog();
             });
+            DockPanel.SetDock(supportButton, Dock.Right);
+            header.Children.Add(supportButton);
+
+            var versionText = new TextBlock
+            {
+                FontSize = 11.5,
+                VerticalAlignment = VerticalAlignment.Center
+            };
+            versionText.Inlines.Add(new Run("Version " + version + "  ·  ") { Foreground = SystemColors.GrayTextBrush });
+            versionText.Inlines.Add(DonateWindow.CreateLink("GitHub", DonateWindow.GitHubUrl));
+            header.Children.Add(versionText);
+
+            root.Children.Add(header);
 
             root.Children.Add(BuildSliderRow(
                 "Opacity",
@@ -133,7 +154,9 @@ namespace HDT_Reconnector
                 ApplyDraft();
                 Close();
             }));
-            buttons.Children.Add(BuildDialogButton("Cancel", (sender, args) => Close()));
+            var cancelButton = BuildDialogButton("Cancel", (sender, args) => Close());
+            cancelButton.IsCancel = true;
+            buttons.Children.Add(cancelButton);
 
             root.Children.Add(buttons);
             Content = root;
@@ -225,11 +248,14 @@ namespace HDT_Reconnector
 
         private void HotkeyTextBox_PreviewKeyDown(object sender, KeyEventArgs e)
         {
-            e.Handled = true;
-
             var key = e.Key == Key.System ? e.SystemKey : e.Key;
             if (key == Key.ImeProcessed)
                 key = e.ImeProcessedKey;
+
+            if (key == Key.Tab || key == Key.Escape)
+                return;
+
+            e.Handled = true;
 
             if (IsModifierKey(key))
                 return;

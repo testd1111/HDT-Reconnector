@@ -9,7 +9,7 @@ HDT-Reconnector — плагин для Hearthstone Deck Tracker (HDT) на Wind
 ## Установка
 
 1. Скачайте и распакуйте [HDT-Plugin-Loader](https://github.com/numbereleven-a/HDT-Plugin-Loader/releases/latest).
-2. Скачайте HDT-Reconnector 2.9.3 из раздела [Releases](https://github.com/testd1111/HDT-Reconnector/releases/tag/2.9.3).
+2. Скачайте HDT-Reconnector 2.9.4 из раздела [Releases](https://github.com/testd1111/HDT-Reconnector/releases/latest).
 3. Закройте HDT и распакуйте `HDT-Reconnector.dll` в `%APPDATA%\HearthstoneDeckTracker\Plugins`.
 4. Запустите `HDT-Plugin-Loader.exe` и включите **REC** в меню **PLUGINS → Manage Plugins…**.
 
@@ -22,3 +22,18 @@ HDT-Reconnector — плагин для Hearthstone Deck Tracker (HDT) на Wind
 Релиз содержит модифицированную сборку [оригинального HDT-Reconnector](https://github.com/haoruan/HDT-Reconnector). Сборка распространяется по [лицензии Apache 2.0](LICENSE).
 
 Copyright © Hao Ruan 2022.
+
+## ☕ Поддержать разработку
+
+Если проект оказался полезен, вы можете поддержать его дальнейшее развитие.
+
+- **Boosty** — [boosty.to/numbereleven](https://boosty.to/numbereleven)
+- **Telegram Wallet** — USDT в сети TON
+
+![QR-код кошелька TON](.github/assets/TON.png)
+
+~~~
+UQCPR4mSZ_FgQ54Ng-0pHg8ZuBA3OtPQFccw9CKCyFGWBPFU
+~~~
+
+Спасибо за поддержку!

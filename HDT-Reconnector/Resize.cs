@@ -75,6 +75,15 @@ namespace HDT_Reconnector
 
         public void UnregisterFromOverlay()
         {
+            if (lmbDown)
+            {
+                lmbDown = false;
+                resizeElement = false;
+                resizeGrip.ReleaseMouseCapture();
+            }
+            resizeGrip.MouseDown -= ResizeGrip_MouseDown;
+            resizeGrip.MouseMove -= ResizeGrip_MouseMove;
+            resizeGrip.MouseUp -= ResizeGrip_MouseUp;
             resizeGrip.IsVisibleChanged -= ResizeGrip_IsVisibleChanged;
             TryRemoveMovableElement();
             TryRemoveResizeGrip();

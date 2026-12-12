@@ -101,6 +101,7 @@
     <Compile Include="BobsBuddyHelper.cs" />
     <Compile Include="Controls\OutlinedTextBlock.cs" />
     <Compile Include="Controls\ReconnectResizeGrip.cs" />
+    <Compile Include="DonateWindow.cs" />
     <Compile Include="LogHanlder\ConnectionLogHandler.cs" />
     <Compile Include="LogHanlder\LogWatcher.cs" />
     <Compile Include="LogHanlder\LogReader.cs" />
@@ -133,6 +134,7 @@
     <None Include="CHANGELOG.md" />
     <None Include="CHANGELOG.ru.md" />
     <None Include="packages.config" />
+    <Resource Include="Resources\ton-qr.png" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Properties\Strings.resx">

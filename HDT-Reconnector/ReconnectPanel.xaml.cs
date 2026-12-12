@@ -66,7 +66,8 @@ namespace HDT_Reconnector
         private bool cooldownPendingAfterReconnect;
         private DateTime cooldownEndsAtUtc = DateTime.MinValue;
         private readonly DispatcherTimer cooldownVisualTimer;
-        private readonly Brush cooldownBrush = new SolidColorBrush(Color.FromRgb(0x12, 0x14, 0x16));
+        private readonly Brush cooldownBrush = FreezeBrush(Color.FromRgb(0x12, 0x14, 0x16));
+        private readonly Brush hoverBrush = FreezeBrush(Color.FromRgb(0x2E, 0x34, 0x38));
         private readonly object endpointLock = new object();
         private bool endpointFromLog;
         private bool endpointUnsupported;
@@ -349,7 +350,10 @@ namespace HDT_Reconnector
             }
             GetRemoteEndpoint(out var remoteAddr, out var remotePort);
             if (String.IsNullOrWhiteSpace(remoteAddr) || remotePort == 0)
+            {
+                PluginLog.Info("Reconnect ignored because the game server endpoint is not known yet");
                 return;
+            }
             PluginLog.Info(String.Format("Reconnect clicked. Remote={0}:{1}", remoteAddr ?? "<none>", remotePort));
 
             var disconnectSucceeded = false;
@@ -423,6 +427,13 @@ namespace HDT_Reconnector
             Visibility = Core.Game.IsInMenu ? resize.resizeGrip.Visibility : Visibility.Visible;
         }
 
+        private static Brush FreezeBrush(Color color)
+        {
+            var brush = new SolidColorBrush(color);
+            brush.Freeze();
+            return brush;
+        }
+
         private void ReconnectButton_MouseEnter(object sender, MouseEventArgs e)
         {
             if (cooldownVisualActive)
@@ -430,7 +441,7 @@ namespace HDT_Reconnector
 
             if (IsAbleToReconnect())
             {
-                ReconnectButton.Background = new SolidColorBrush(Color.FromRgb(0x2E, 0x34, 0x38));
+                ReconnectButton.Background = hoverBrush;
             }
         }
 

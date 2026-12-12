@@ -9,7 +9,7 @@ HDT-Reconnector is a Windows x64 plugin for Hearthstone Deck Tracker (HDT). It l
 ## Installation
 
 1. Download and extract [HDT-Plugin-Loader](https://github.com/numbereleven-a/HDT-Plugin-Loader/releases/latest).
-2. Download HDT-Reconnector 2.9.3 from [Releases](https://github.com/testd1111/HDT-Reconnector/releases/tag/2.9.3).
+2. Download HDT-Reconnector 2.9.4 from [Releases](https://github.com/testd1111/HDT-Reconnector/releases/latest).
 3. Close HDT and extract `HDT-Reconnector.dll` into `%APPDATA%\HearthstoneDeckTracker\Plugins`.
 4. Run `HDT-Plugin-Loader.exe` and enable **REC** under **PLUGINS → Manage Plugins…**.
 
@@ -24,3 +24,18 @@ The public source uses the system Segoe UI font for the overlay.
 This release contains a modified build of the [original HDT-Reconnector](https://github.com/haoruan/HDT-Reconnector). Distributed under the [Apache License 2.0](LICENSE).
 
 Copyright © Hao Ruan 2022.
+
+## ☕ Support development
+
+If you find this project useful, you can support its continued development.
+
+- **Boosty** — [boosty.to/numbereleven](https://boosty.to/numbereleven)
+- **Telegram Wallet** — USDT on the TON network
+
+![TON wallet QR code](.github/assets/TON.png)
+
+~~~
+UQCPR4mSZ_FgQ54Ng-0pHg8ZuBA3OtPQFccw9CKCyFGWBPFU
+~~~
+
+Thank you for your support!

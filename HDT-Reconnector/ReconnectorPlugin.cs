@@ -24,7 +24,7 @@ namespace HDT_Reconnector
 
         public string Name => "REC";
 
-        public string Description => "Quickly skip hearthstone animation by disconnecting and reconnecting\n\nFor more information and updates, check out:\nhttps://github.com/haoruan/HDT-Reconnector";
+        public string Description => "Quickly skip hearthstone animation by disconnecting and reconnecting\n\nFor more information and updates, check out:\n" + DonateWindow.GitHubUrl;
 
         public string ButtonText => "Settings";
 
@@ -119,6 +119,22 @@ namespace HDT_Reconnector
             showButtonMenuItem.Checked += (sender, args) => SetShowButton(true);
             showButtonMenuItem.Unchecked += (sender, args) => SetShowButton(false);
             MenuItem.Items.Add(showButtonMenuItem);
+
+            MenuItem.Items.Add(new Separator());
+
+            var donateMenuItem = new MenuItem
+            {
+                Header = "Support development..."
+            };
+            donateMenuItem.Click += (sender, args) => ShowDonateWindow();
+            MenuItem.Items.Add(donateMenuItem);
+
+            var githubMenuItem = new MenuItem
+            {
+                Header = "GitHub"
+            };
+            githubMenuItem.Click += (sender, args) => DonateWindow.OpenExternalUrl(DonateWindow.GitHubUrl);
+            MenuItem.Items.Add(githubMenuItem);
         }
 
         private void SetShowButton(bool show)
@@ -137,7 +153,7 @@ namespace HDT_Reconnector
             {
                 if (!Utils.IsElevated())
                 {
-                    await Core.MainWindow.ShowMessageAsync("Permission Denied", "Restart with admin privilige to enable reconnect feature");
+                    await Core.MainWindow.ShowMessageAsync("Permission Denied", "Restart with admin privilege to enable reconnect feature");
                     UpdateMenuState(false);
                     return;
                 }
@@ -246,10 +262,20 @@ namespace HDT_Reconnector
 
         private void HotkeyManager_Pressed()
         {
-            Core.MainWindow.Dispatcher.Invoke(() =>
-            {
+            var dispatcher = Core.MainWindow?.Dispatcher;
+            if (dispatcher == null || dispatcher.HasShutdownStarted)
+                return;
+
+            if (dispatcher.CheckAccess())
                 reconnectPanel?.ExecuteReconnect();
-            });
+            else
+                dispatcher.BeginInvoke(new Action(() => reconnectPanel?.ExecuteReconnect()));
+        }
+
+        private void ShowDonateWindow()
+        {
+            var dialog = new DonateWindow(Core.MainWindow);
+            dialog.ShowDialog();
         }
 
         private void ShowSettingsWindow()
@@ -260,10 +286,7 @@ namespace HDT_Reconnector
                 return;
             }
 
-            var window = new SettingsWindow(Version, ApplyRuntimeSettings)
-            {
-                Owner = Core.MainWindow
-            };
+            var window = new SettingsWindow(Version, ApplyRuntimeSettings, Core.MainWindow);
 
             hotkeyManager?.Unregister();
             settingsWindow = window;
