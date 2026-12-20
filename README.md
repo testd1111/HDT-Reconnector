@@ -9,7 +9,7 @@ HDT-Reconnector is a Windows x64 plugin for Hearthstone Deck Tracker (HDT). It l
 ## Installation
 
 1. Download and extract [HDT-Plugin-Loader](https://github.com/numbereleven-a/HDT-Plugin-Loader/releases/latest).
-2. Download HDT-Reconnector 2.9.4 from [Releases](https://github.com/testd1111/HDT-Reconnector/releases/latest).
+2. Download HDT-Reconnector 2.9.5 from [Releases](https://github.com/testd1111/HDT-Reconnector/releases/latest).
 3. Close HDT and extract `HDT-Reconnector.dll` into `%APPDATA%\HearthstoneDeckTracker\Plugins`.
 4. Run `HDT-Plugin-Loader.exe` and enable **REC** under **PLUGINS → Manage Plugins…**.
 

@@ -24,7 +24,6 @@ using Hearthstone_Deck_Tracker.Utility.Logging;
 using HDT_Reconnector.LogHandler;
 using System.Windows.Controls.Primitives;
 using System.Windows.Threading;
-using WPFLocalizeExtension.Engine;
 
 namespace HDT_Reconnector
 {
@@ -71,7 +70,6 @@ namespace HDT_Reconnector
         private readonly object endpointLock = new object();
         private bool endpointFromLog;
         private bool endpointUnsupported;
-        private readonly PropertyChangedEventHandler localizationChangedHandler;
         private bool cooldownVisualActive;
         private bool overlaySizeHandlerRegistered;
         private bool disposed;
@@ -79,10 +77,14 @@ namespace HDT_Reconnector
         public string RemoteAddr { get; private set; } = null;
         public ushort RemotePort { get; private set; } = 0;
 
-        public ReconnectPanel()
+        public ReconnectPanel() : this(true)
+        {
+        }
+
+        internal ReconnectPanel(bool applyInitialSettings)
         {
             InitializeComponent();
-            localizationChangedHandler = LocalizeDictionary_PropertyChanged;
+            ReconnectText.Text = Utils.GetLoc("Text_Reconnect");
             cooldownVisualTimer = new DispatcherTimer
             {
                 Interval = TimeSpan.FromMilliseconds(200)
@@ -101,13 +103,13 @@ namespace HDT_Reconnector
 
             try
             {
-                LocalizeDictionary.Instance.PropertyChanged += localizationChangedHandler;
                 Settings.Instance.Normalize();
                 resize = new Resize(this, ReconnectButton, ReconnectText, Settings.Instance.reconnect);
                 Visibility = Visibility.Collapsed;
                 oriBrush = ReconnectButton.Background;
 
-                ApplySettings();
+                if (applyInitialSettings)
+                    ApplySettings();
 
                 updatePositionHandler = new RoutedEventHandler((sender, e) =>
                 {
@@ -121,7 +123,6 @@ namespace HDT_Reconnector
             }
             catch
             {
-                LocalizeDictionary.Instance.PropertyChanged -= localizationChangedHandler;
                 RemoveOverlayRegistration();
                 cooldownVisualTimer.Stop();
                 cooldownVisualTimer.Tick -= CooldownVisualTimer_Tick;
@@ -140,7 +141,6 @@ namespace HDT_Reconnector
 
             disposed = true;
             Interlocked.Increment(ref reconnectAttemptId);
-            LocalizeDictionary.Instance.PropertyChanged -= localizationChangedHandler;
             cooldownVisualTimer.Stop();
             cooldownVisualTimer.Tick -= CooldownVisualTimer_Tick;
             disconnectTimer.Stop();
@@ -494,32 +494,6 @@ namespace HDT_Reconnector
         {
             var remaining = Math.Max(1, (int)Math.Ceiling((cooldownEndsAtUtc - DateTime.UtcNow).TotalSeconds));
             ReconnectText.Text = String.Format(Utils.GetLoc("Text_Wait"), remaining);
-        }
-
-        private void LocalizeDictionary_PropertyChanged(object sender, PropertyChangedEventArgs e)
-        {
-            if (!String.IsNullOrEmpty(e.PropertyName)
-                && e.PropertyName != nameof(LocalizeDictionary.Culture))
-                return;
-
-            if (!Dispatcher.CheckAccess())
-            {
-                Dispatcher.BeginInvoke(new Action(RefreshLocalizedButtonText));
-                return;
-            }
-
-            RefreshLocalizedButtonText();
-        }
-
-        private void RefreshLocalizedButtonText()
-        {
-            if (disposed)
-                return;
-
-            if (cooldownVisualActive && IsReconnectOnCooldown())
-                UpdateCooldownVisual();
-            else
-                RestoreButtonVisual();
         }
 
         private void StopCooldownVisual()

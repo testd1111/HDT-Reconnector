@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -52,7 +53,7 @@ namespace HDT_Reconnector
             hotkeyManager = new HotkeyManager();
             hotkeyManager.Pressed += HotkeyManager_Pressed;
             CreateMenuItem();
-            _ = EnablePlugin();
+            EnablePlugin();
         }
 
         public void OnUnload()
@@ -88,11 +89,11 @@ namespace HDT_Reconnector
                 IsCheckable = true,
                 StaysOpenOnClick = true
             };
-            enabledMenuItem.Checked += async (sender, args) =>
+            enabledMenuItem.Checked += (sender, args) =>
             {
                 if (updatingMenu)
                     return;
-                await EnablePlugin();
+                EnablePlugin();
             };
             enabledMenuItem.Unchecked += (sender, args) =>
             {
@@ -147,20 +148,33 @@ namespace HDT_Reconnector
             ApplyRuntimeSettings();
         }
 
-        private async Task EnablePlugin()
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        private async void ShowNotElevatedMessage()
+        {
+            try
+            {
+                await Core.MainWindow.ShowMessageAsync("Permission Denied", "Restart with admin privilege to enable reconnect feature");
+            }
+            catch (Exception ex)
+            {
+                PluginLog.Error("Failed to display permission denied dialog:\n" + ex);
+            }
+        }
+
+        private void EnablePlugin()
         {
             try
             {
                 if (!Utils.IsElevated())
                 {
-                    await Core.MainWindow.ShowMessageAsync("Permission Denied", "Restart with admin privilege to enable reconnect feature");
                     UpdateMenuState(false);
+                    ShowNotElevatedMessage();
                     return;
                 }
 
                 if (reconnectPanel == null)
                 {
-                    var panel = new ReconnectPanel();
+                    var panel = new ReconnectPanel(applyInitialSettings: false);
                     try
                     {
                         Core.OverlayCanvas.Children.Add(panel);

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -8,7 +9,6 @@ using System.Reflection;
 
 using Hearthstone_Deck_Tracker.Utility.Logging;
 using System.Windows;
-using WPFLocalizeExtension.Engine;
 
 namespace HDT_Reconnector
 {
@@ -31,16 +31,17 @@ namespace HDT_Reconnector
 
         public static string GetLoc(string key, bool upper = false)
 		{
-			var culture = LocalizeDictionary.Instance.Culture;
-			var cacheKey = (culture?.Name ?? string.Empty) + "|" + key;
-			if(!Cache.TryGetValue(cacheKey, out var str))
+			if(string.IsNullOrEmpty(key))
+				return string.Empty;
+
+			if(!Cache.TryGetValue(key, out var str))
 			{
-				str = LocalizeDictionary.Instance.GetLocalizedObject("HDT-Reconnector", "Strings", key, culture)?.ToString();
-				Cache[cacheKey] = str;
+				str = Properties.Strings.ResourceManager.GetString(key, CultureInfo.InvariantCulture);
+				Cache[key] = str;
 			}
 			if(str == null)
 				return string.Empty;
-			return upper ? str.ToUpper(culture) : str;
+			return upper ? str.ToUpperInvariant() : str;
 		}
 
         public static MethodInfo GetTypeMethod(string name, string methodName, Type[] parameterTypes = null)
